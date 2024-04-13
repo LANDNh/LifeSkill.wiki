@@ -761,6 +761,8 @@ Return the character that the current user has made.
         "id": 1,
         "userId": 1,
         "name": "Demo",
+        "skin": 1,
+        "eyes": 1,
         "status": "I love being a demo!",
         "level": 1,
         "totalXp": 0,
@@ -833,6 +835,8 @@ Create and return a new character for the current user.
     ```json
     {
       "name": "Demo",
+      "skin": 1,
+      "eyes": 1,
       "status": "I love being a demo!"
     }
     ```
@@ -848,6 +852,8 @@ Create and return a new character for the current user.
         "id": 1,
         "userId": 1,
         "name": "Demo",
+        "skin": 1,
+        "eyes": 1,
         "status": "I love being a demo!",
         "level": 1,
         "totalXp": 0,
@@ -900,6 +906,8 @@ Update and return current user's existing character.
     ```json
     {
       "name": "Demo1",
+        "skin": 1,
+        "eyes": 1,
       "status": "I like being a demo!",
       "customizationItems": [
             {
@@ -929,6 +937,8 @@ Update and return current user's existing character.
         "id": 1,
         "userId": 1,
         "name": "Demo1",
+        "skin": 1,
+        "eyes": 1,
         "status": "I like being a demo!",
         "level": 1,
         "totalXp": 0,
