@@ -1264,3 +1264,205 @@ User exchanges an owned item for coins and returns it.
     }
     ```
 
+## FRIENDS
+
+### Get all users available for friend requests.
+
+Get all of the users besides current user and friends.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Users": [
+            {
+                "id": 1,
+                "firstName": "Demo",
+                "lastName": "Lition",
+                "username": "Demo-lition",
+                "Character": {
+                    "id": 1,
+                    "name": "Demo",
+                    "status": "I love being a demo!",
+                    "level": 1
+                }
+            }
+        ]
+    }
+    ```
+
+### Get all current user's friends.
+
+Get all of the users that are friends with current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users/friends
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Friends": [
+            {
+                "id": 1,
+                "firstName": "Demo",
+                "lastName": "Lition",
+                "username": "Demo-lition",
+                "Character": {
+                    "id": 1,
+                    "name": "Demo",
+                    "status": "I love being a demo!",
+                    "level": 1
+                }
+            }
+        ]
+    }
+    ```
+
+### Get all current user's friend requests.
+
+Get all of the friend requests for current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users/requests
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Requests": [
+            {
+                "id": 1,
+                "addresserId": 1,
+                "addresseeId": 2,
+                "status": "pending"
+            },
+                        {
+                "id": 2,
+                "addresserId": 3,
+                "addresseeId": 1,
+                "status": "pending"
+            }
+        ]
+    }
+    ```
+
+### Send a friend request.
+
+Send a friend request to a different user.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/users/<userId>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "addresserId": 1,
+        "addresseeId": 2,
+        "status": "pending"
+    }
+    ```
+
+* Error response: Current user is already friends with requested user
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Requested user is already on friend list."
+    }
+    ```
+
+* Error response: Couldn't find user with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User could not be found."
+    }
+    ```
+
+## Remove a user from friend list
+
+Remove a user from the current user's friend list.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: /api/users/<userId>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+    "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Current user is not friends with requested user
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Requested user is not on friend list."
+    }
+    ```
+
+* Error response: Couldn't find user with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User could not be found."
+    }
+    ```
+
