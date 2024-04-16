@@ -762,14 +762,14 @@ Return all characters except for the current user's character.
             {
                 "id": 2,
                 "userId": 2,
-                "name": FakeUser1,
+                "name": "FakeUser1",
                 "status": "I love being the first fake user!",
                 "level": 1
             },
             {
                 "id": 3,
                 "userId": 3,
-                "name": FakeUser2,
+                "name": "FakeUser2",
                 "status": "I love being the second fake user!",
                 "level": 1
             },
