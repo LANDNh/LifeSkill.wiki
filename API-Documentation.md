@@ -860,7 +860,6 @@ Create and return a new character for the current user.
         "totalCoins": 0,
         "customizationItems": []
     }
-
     ```
 
 * Error response: Body validation errors
