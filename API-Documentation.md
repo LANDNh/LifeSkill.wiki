@@ -747,7 +747,7 @@ Return all characters except for the current user's character.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/characters/current
+  * URL: /api/characters
   * Body: none
 
 * Successful Response
