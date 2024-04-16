@@ -740,6 +740,43 @@ Delete an existing quest step.
 
 ## CHARACTERS
 
+### Get all Characters
+
+Return all characters except for the current user's character.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/characters/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Characters": [
+            {
+                "id": 2,
+                "userId": 2,
+                "name": FakeUser1,
+                "status": "I love being the first fake user!",
+                "level": 1
+            },
+            {
+                "id": 3,
+                "userId": 3,
+                "name": FakeUser2,
+                "status": "I love being the second fake user!",
+                "level": 1
+            },
+        ]
+    }
+    ```
+
 ### Get the Current User's Character
 
 Return the character that the current user has made.
@@ -748,6 +785,86 @@ Return the character that the current user has made.
 * Request
   * Method: GET
   * URL: /api/characters/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "name": "Demo",
+        "skin": 1,
+        "eyes": 1,
+        "status": "I love being a demo!",
+        "level": 1,
+        "totalXp": 0,
+        "totalCoins": 0,
+        "customizationItems": [
+            {
+                "id": 1,
+                "characterId": 1,
+                "itemId": 1,
+                "customizationItem": {
+                    "type": "head",
+                    "description": "Simple Glasses",
+                    "color": "black",
+                    "levelRequirement": 1
+                },
+                "equipped": true
+            },
+            {
+                "id": 2,
+                "characterId": 1,
+                "itemId": 2,
+                "customizationItem": {
+                    "type": "head",
+                    "description": "Simple Cap",
+                    "color": "red",
+                    "levelRequirement": 1
+                },
+                "equipped": false
+            },
+            {
+                "id": 3,
+                "characterId": 1,
+                "itemId": 3,
+                "customizationItem": {
+                    "type": "body",
+                    "description": "Simple Robe",
+                    "color": "white",
+                    "levelRequirement": 1
+                },
+                "equipped": true
+            },
+            {
+                "id": 4,
+                "characterId": 1,
+                "itemId": 4,
+                "customizationItem": {
+                    "type": "hand",
+                    "description": "Simple Staff",
+                    "color": null,
+                    "levelRequirement": 1
+                },
+                "equipped": true
+            }
+        ]
+    }
+    ```
+
+### Get a User's Character by Id
+
+Return a character specified by the id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/characters/<characterId>
   * Body: none
 
 * Successful Response
@@ -847,7 +964,7 @@ Create and return a new character for the current user.
     * Content-Type: application/json
   * Body:
 
-    ```json
+   ```json
    {
         "id": 1,
         "userId": 1,
