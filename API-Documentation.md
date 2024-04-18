@@ -272,14 +272,15 @@ Returns all the quests owned (created) by the current user.
     }
     ```
 
-### Get details of a Quest from an id
+### Get details of an Owned Quest from an id
 
-Returns the details of a quest specified by its id.
+Returns the details of an owned quest specified by its id.
 
 * Require Authentication: true
+* Require Authorization: Quest must be owned by current user
 * Request
   * Method: GET
-  * URL: /api/quests/:questId
+  * URL: /api/quests/current/<questId>
   * Body: none
 
 * Successful Response
@@ -345,7 +346,7 @@ Creates and returns a new quest.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/quests
+  * URL: /api/quests/current
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -401,7 +402,7 @@ Updates and returns an existing quest.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/quests/:questId
+  * URL: /api/quests/current/<questId>
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -469,7 +470,7 @@ Deletes an existing quest.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/quests/:questId
+  * URL: /api/quests/current/<questId>
   * Body: none
 
 * Successful Response
@@ -503,9 +504,10 @@ Deletes an existing quest.
 Returns all the quest steps that belong to a quest specified by id.
 
 * Require Authentication: true
+* Require proper authorization: Quest must belong to the current user
 * Request
   * Method: GET
-  * URL: /api/quests/:questId/quest-steps
+  * URL: /api/quests/current/<questId>/quest-steps
   * Body: none
 
 * Successful Response
@@ -565,7 +567,7 @@ Create and return a new quest step for a quest specified by id.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/quests/:questId/quest-steps
+  * URL: /api/quests/current/<questId>/quest-steps
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -641,10 +643,10 @@ Create and return a new quest step for a quest specified by id.
 Update and return an existing quest step.
 
 * Require Authentication: true
-* Require proper authorization: Quest Step must belong to the current user
+* Require proper authorization: Quest Step must belong to the current user's quest
 * Request
   * Method: PUT
-  * URL: /api/quest-steps/:questStepId
+  * URL: /api/quest-steps/<questStepId>
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -708,10 +710,10 @@ Update and return an existing quest step.
 Delete an existing quest step.
 
 * Require Authentication: true
-* Require proper authorization: Quest Step must belong to the current user
+* Require proper authorization: Quest Step must belong to the current user's quest
 * Request
   * Method: DELETE
-  * URL: /api/quest-steps/:questStepId
+  * URL: /api/quest-steps/<questStepId>
   * Body: none
 
 * Successful Response
