@@ -280,7 +280,7 @@ Returns the details of an owned quest specified by its id.
 * Require Authorization: Quest must be owned by current user
 * Request
   * Method: GET
-  * URL: /api/quests/current/<questId>
+  * URL: /api/quests/current/:questId
   * Body: none
 
 * Successful Response
@@ -402,7 +402,7 @@ Updates and returns an existing quest.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/quests/current/<questId>
+  * URL: /api/quests/current/:questId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -470,7 +470,7 @@ Deletes an existing quest.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/quests/current/<questId>
+  * URL: /api/quests/current/:questId
   * Body: none
 
 * Successful Response
@@ -507,7 +507,7 @@ Returns all the quest steps that belong to a quest specified by id.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: GET
-  * URL: /api/quests/current/<questId>/quest-steps
+  * URL: /api/quests/current/:questId/quest-steps
   * Body: none
 
 * Successful Response
@@ -567,7 +567,7 @@ Create and return a new quest step for a quest specified by id.
 * Require proper authorization: Quest must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/quests/current/<questId>/quest-steps
+  * URL: /api/quests/current/:questId/quest-steps
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -646,7 +646,7 @@ Update and return an existing quest step.
 * Require proper authorization: Quest Step must belong to the current user's quest
 * Request
   * Method: PUT
-  * URL: /api/quest-steps/<questStepId>
+  * URL: /api/quest-steps/:questStepId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -713,7 +713,7 @@ Delete an existing quest step.
 * Require proper authorization: Quest Step must belong to the current user's quest
 * Request
   * Method: DELETE
-  * URL: /api/quest-steps/<questStepId>
+  * URL: /api/quest-steps/:questStepId
   * Body: none
 
 * Successful Response
@@ -866,7 +866,7 @@ Return a character specified by the id.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/characters/<characterId>
+  * URL: /api/characters/:characterId
   * Body: none
 
 * Successful Response
@@ -1237,7 +1237,7 @@ User exchanges coins for an item from the store and returns it.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/items/current/<customizationItemId>
+  * URL: /api/items/current/:customizationItemId
   * Body: none
 
 * Successful Response
@@ -1292,7 +1292,7 @@ User exchanges coins for an item from the store and returns it.
 * Require Authentication: true
 * Request
   * Method: PUT
-  * URL: /api/items/current/<customizationItemId>
+  * URL: /api/items/current/:customizationItemId
   * Body:
 
     ```json
@@ -1353,7 +1353,7 @@ User exchanges an owned item for coins and returns it.
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * URL: /api/items/current/<customizationItemId>
+  * URL: /api/items/current/:customizationItemId
   * Body: none
 
 * Successful Response
@@ -1506,7 +1506,7 @@ Send a friend request to a different user.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/users/<userId>
+  * URL: /api/users/:userId
   * Body: none
 
 * Successful Response
@@ -1555,7 +1555,7 @@ Remove a user from the current user's friend list.
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * URL: /api/users/<userId>
+  * URL: /api/users/:userId
   * Body: none
 
 * Successful Response
