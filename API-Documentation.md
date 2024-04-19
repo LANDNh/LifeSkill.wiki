@@ -2,7 +2,7 @@
 
 ## Database Schema Design
 
-![LifeSkill-Schema](https://github.com/LANDNh/LifeSkill/assets/131495429/2963601d-402b-4194-937d-256f2ba82d1c)
+![LifeSkill-Schema](https://github.com/LANDNh/LifeSkill/assets/131495429/683e14e3-ad7e-4073-8f14-62651c50e748)
 
 ## API Documentation
 
