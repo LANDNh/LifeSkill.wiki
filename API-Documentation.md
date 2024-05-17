@@ -1410,49 +1410,14 @@ User exchanges an owned item for coins and returns it.
 
 ## FRIENDS
 
-### Get all users available for friend requests.
-
-Get all of the users besides current user and friends.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/users
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-        "Users": [
-            {
-                "id": 1,
-                "firstName": "Demo",
-                "lastName": "Lition",
-                "username": "Demo-lition",
-                "Character": {
-                    "id": 1,
-                    "name": "Demo",
-                    "status": "I love being a demo!",
-                    "level": 1
-                }
-            }
-        ]
-    }
-    ```
-
 ### Get all current user's friends.
 
-Get all of the users that are friends with current user.
+Get all of the users that are friends with current user's character.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/users/friends
+  * URL: /api/characters/friends
   * Body: none
 
 * Successful Response
@@ -1463,31 +1428,25 @@ Get all of the users that are friends with current user.
 
     ```json
     {
-        "Friends": [
+        "Characters": [
             {
                 "id": 1,
-                "firstName": "Demo",
-                "lastName": "Lition",
-                "username": "Demo-lition",
-                "Character": {
-                    "id": 1,
-                    "name": "Demo",
-                    "status": "I love being a demo!",
-                    "level": 1
-                }
-            }
+                "name": "Demo",
+                "status": "I love being a demo!",
+                "level": 1
+            },
         ]
     }
     ```
 
 ### Get all current user's friend requests.
 
-Get all of the friend requests for current user.
+Get all of the friend requests for current user's character.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/users/requests
+  * URL: /api/characters/requests
   * Body: none
 
 * Successful Response
@@ -1517,12 +1476,12 @@ Get all of the friend requests for current user.
 
 ### Send a friend request.
 
-Send a friend request to a different user.
+Send a friend request to a different user's character.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/users/:userId
+  * URL: /api/characters/:characterId
   * Body: none
 
 * Successful Response
@@ -1540,7 +1499,7 @@ Send a friend request to a different user.
     }
     ```
 
-* Error response: Current user is already friends with requested user
+* Error response: Current character is already friends with requested character
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -1548,11 +1507,11 @@ Send a friend request to a different user.
 
     ```json
     {
-      "message": "Requested user is already on friend list."
+      "message": "Requested character is already on friend list."
     }
     ```
 
-* Error response: Couldn't find user with the specified id
+* Error response: Couldn't find character with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1560,7 +1519,7 @@ Send a friend request to a different user.
 
     ```json
     {
-      "message": "User could not be found."
+      "message": "Character could not be found."
     }
     ```
 
@@ -1571,7 +1530,7 @@ Remove a user from the current user's friend list.
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * URL: /api/users/:userId
+  * URL: /api/characters/:characterId
   * Body: none
 
 * Successful Response
@@ -1586,7 +1545,7 @@ Remove a user from the current user's friend list.
     }
     ```
 
-* Error response: Current user is not friends with requested user
+* Error response: Current character is not friends with requested character
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -1594,11 +1553,11 @@ Remove a user from the current user's friend list.
 
     ```json
     {
-      "message": "Requested user is not on friend list."
+      "message": "Requested character is not on friend list."
     }
     ```
 
-* Error response: Couldn't find user with the specified id
+* Error response: Couldn't find character with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1606,7 +1565,7 @@ Remove a user from the current user's friend list.
 
     ```json
     {
-      "message": "User could not be found."
+      "message": "Character could not be found."
     }
     ```
 
