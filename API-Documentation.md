@@ -1410,7 +1410,7 @@ User exchanges an owned item for coins and returns it.
 
 ## FRIENDS
 
-### Get all current user's friends.
+### Get all current character's friends.
 
 Get all of the users that are friends with current user's character.
 
@@ -1439,7 +1439,7 @@ Get all of the users that are friends with current user's character.
     }
     ```
 
-### Get all current user's friend requests.
+### Get all current character's friend requests.
 
 Get all of the friend requests for current user's character.
 
@@ -1523,7 +1523,7 @@ Send a friend request to a different user's character.
     }
     ```
 
-## Remove a user from friend list
+## Remove a character from friend list
 
 Remove a user from the current user's friend list.
 
