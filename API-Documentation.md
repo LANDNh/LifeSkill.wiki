@@ -1523,7 +1523,72 @@ Send a friend request to a different user's character.
     }
     ```
 
-## Remove a character from friend list
+## Accept a friend request
+
+Add a user to the current user's friend list.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/friends/requests/:requestId
+  * Body: 
+
+    ```json
+    {
+        "id": 2,
+        "addresserId": 3,
+        "addresseeId": 1,
+        "status": "accepted",
+        "Addresser": {
+            "id": 3,
+            "Character": {
+                "id": 3,
+                "name": FakeUser2,
+                "status": "I love being the second fake user!",
+                "level": 1,
+                "skin": 2,
+                "eyes": 2
+            }
+        }
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 2,
+        "addresserId": 3,
+        "addresseeId": 1,
+        "status": "accepted",
+        "Character": {
+            "id": 3,
+            "name": FakeUser2,
+            "status": "I love being the second fake user!",
+            "level": 1,
+            "skin": 2,
+            "eyes": 2
+        }
+    }
+    ```
+
+* Error response: Couldn't find request with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friend request could not be found."
+    }
+    ```
+
+## Reject a friend request or remove a character from friend list
 
 Remove a user from the current user's friend list.
 
