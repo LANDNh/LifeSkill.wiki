@@ -1246,7 +1246,7 @@ Return all items that current user can buy.
     }
     ```
 
-## Buy a customization item
+### Buy a customization item
 
 User exchanges coins for an item from the store and returns it.
 
@@ -1301,7 +1301,7 @@ User exchanges coins for an item from the store and returns it.
     }
     ```
 
-## Recolor an owned customization item
+### Recolor an owned customization item
 
 User exchanges coins for an item from the store and returns it.
 
@@ -1362,7 +1362,7 @@ User exchanges coins for an item from the store and returns it.
     }
     ```
 
-## Sell a customization item
+### Sell a customization item
 
 User exchanges an owned item for coins and returns it.
 
@@ -1523,7 +1523,7 @@ Send a friend request to a different user's character.
     }
     ```
 
-## Accept a friend request
+### Accept a friend request
 
 Add a user to the current user's friend list.
 
@@ -1588,7 +1588,7 @@ Add a user to the current user's friend list.
     }
     ```
 
-## Reject a friend request or remove a character from friend list
+### Reject a friend request or remove a character from friend list
 
 Remove a user from the current user's friend list.
 
